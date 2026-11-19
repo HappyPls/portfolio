@@ -90,3 +90,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') showRelative(-1);
   if (e.key === 'ArrowRight') showRelative(1);
 });
+
+// Fade the right edge of a project strip while there is more to scroll.
+document.querySelectorAll('.filmstrip').forEach(strip => {
+  const update = () => strip.classList.toggle('can-scroll', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+  strip.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  strip.querySelectorAll('img').forEach(img => img.addEventListener('load', update));
+  update();
+});
