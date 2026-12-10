@@ -420,7 +420,7 @@ a:focus-visible, button:focus-visible {
 .lb-img:not([src]) { display: none; }
 
 /* fade the right edge while a strip still has more to scroll (class set by script.js) */
-.filmstrip.can-scroll {
+.filmstrip.can-scroll, .quotes.can-scroll {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
 }
@@ -484,11 +484,40 @@ a:focus-visible, button:focus-visible {
 .testimonials[hidden] { display: none; }
 .testimonials h2 { font-size: 1.75rem; margin-bottom: 2rem; }
 .quotes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
   gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
+.quotes::-webkit-scrollbar { height: 8px; }
+.quotes::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.testimonials-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.testimonials-head h2 { margin-bottom: 0; }
+.quote-nav { display: flex; gap: 0.5rem; }
+.quote-nav button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.quote-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.quote-nav button:disabled { opacity: 0.3; cursor: default; }
 .quote {
+  flex: 0 0 min(440px, 85%);
+  scroll-snap-align: start;
   margin: 0;
   padding: 1.75rem;
   background: var(--bg-alt);

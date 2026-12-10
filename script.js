@@ -92,10 +92,28 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Fade the right edge of a project strip while there is more to scroll.
-document.querySelectorAll('.filmstrip').forEach(strip => {
+document.querySelectorAll('.filmstrip, .quotes').forEach(strip => {
   const update = () => strip.classList.toggle('can-scroll', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
   strip.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   strip.querySelectorAll('img').forEach(img => img.addEventListener('load', update));
   update();
 });
+
+// Testimonial arrows: move one card at a time, and disable at either end.
+(function () {
+  const strip = document.getElementById('quotes');
+  const prev = document.getElementById('q-prev');
+  const next = document.getElementById('q-next');
+  if (!strip || !prev || !next) return;
+  const step = () => (strip.querySelector('.quote')?.offsetWidth || 300) + 24;
+  const sync = () => {
+    prev.disabled = strip.scrollLeft <= 4;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+  };
+  prev.addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
+  strip.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
